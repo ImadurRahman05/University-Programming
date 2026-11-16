@@ -1,7 +1,7 @@
 
 import java.util.Scanner;
 
-public class FinanceTracker 
+public class FinanceTracker
 {
 
     // Arrays to store transaction information
@@ -19,7 +19,7 @@ public class FinanceTracker
 
         int choice = 0;
 
-        System.out.println("Welcome to Amanah Finance Tracker!");
+        System.out.println("Welcome to Imad Finance Tracker!");
 
         // Keep showing the menu until the user exits
         while (choice != 5) {
@@ -49,7 +49,7 @@ public class FinanceTracker
                     break;
 
                 case 5:
-                    System.out.println("Thank you for using Amanah Finance!");
+                    System.out.println("Thank you for using Imad Finance!");
                     break;
 
                 default:
@@ -64,7 +64,7 @@ public class FinanceTracker
     public static void displayMenu() 
     {
 
-        System.out.println("\n===== AMANAH FINANCE =====");
+        System.out.println("\n===== IMAD FINANCE =====");
         System.out.println("1. Add Income");
         System.out.println("2. Add Expense");
         System.out.println("3. View Transactions");
@@ -133,8 +133,8 @@ public class FinanceTracker
 
         } else {
 
-            for (int i = 0; i < transactionCount; i++) {
-
+            for (int i = 0; i < transactionCount; i++) 
+            {
                 System.out.println(
                     (i + 1) + ". " +
                     types[i] + " - " +
@@ -146,19 +146,20 @@ public class FinanceTracker
     }
 
     // Calculates total income and expenses
-    public static void viewSummary() {
+    public static void viewSummary() 
+    {
 
         double totalIncome = 0;
         double totalExpenses = 0;
 
         for (int i = 0; i < transactionCount; i++) {
 
-            if (types[i].equals("Income")) {
-
+            if (types[i].equals("Income")) 
+            {
                 totalIncome = totalIncome + amounts[i];
 
-            } else if (types[i].equals("Expense")) {
-
+            } else if (types[i].equals("Expense")) 
+            {
                 totalExpenses = totalExpenses + amounts[i];
             }
         }
@@ -170,4 +171,47 @@ public class FinanceTracker
         System.out.println("Total Expenses: £" + totalExpenses);
         System.out.println("Remaining Balance: £" + balance);
     }
+
+// Keeps asking until the user enters a whole number, then returns it.
+// hasNextInt() checks the input BEFORE reading it, so bad input never
+// reaches nextInt() and the program can't crash.
+public static int readInt(String prompt) {
+    System.out.print(prompt);
+
+    while (!scanner.hasNextInt()) {
+        scanner.nextLine(); // throw away the invalid input
+        System.out.println("Invalid input - please enter a whole number.");
+        System.out.print(prompt);
+    }
+
+    int value = scanner.nextInt();
+    scanner.nextLine(); // clear the leftover newline
+    return value;
+}
+
+// Keeps asking until the user enters a number greater than 0.
+// Negative or zero amounts make no sense for income or expenses.
+public static double readPositiveAmount(String prompt) {
+    double amount = 0;
+
+    while (amount <= 0) {
+        System.out.print(prompt);
+
+        if (scanner.hasNextDouble()) {
+            amount = scanner.nextDouble();
+            scanner.nextLine();
+
+            if (amount <= 0) {
+                System.out.println("Amount must be greater than 0.");
+            }
+        } else {
+            scanner.nextLine(); // throw away the invalid input
+            System.out.println("Invalid input - please enter a number, e.g. 12.50");
+        }
+    }
+
+    return amount;
+}
+
+
 }
