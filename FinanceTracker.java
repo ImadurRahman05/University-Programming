@@ -26,9 +26,7 @@ public class FinanceTracker
 
             displayMenu();
 
-            System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
-            scanner.nextLine();
+            choice = readInt("Enter your choice: ");
 
             switch (choice) {
 
@@ -80,9 +78,7 @@ public class FinanceTracker
             System.out.print("Enter income description: ");
             String description = scanner.nextLine();
 
-            System.out.print("Enter income amount: £");
-            double amount = scanner.nextDouble();
-            scanner.nextLine();
+            double amount = readPositiveAmount("Enter income amount: £");
 
             descriptions[transactionCount] = description;
             amounts[transactionCount] = amount;
@@ -105,9 +101,7 @@ public class FinanceTracker
             System.out.print("Enter expense description: ");
             String description = scanner.nextLine();
 
-            System.out.print("Enter expense amount: £");
-            double amount = scanner.nextDouble();
-            scanner.nextLine();
+            double amount = readPositiveAmount("Enter expense amount: £");
 
             descriptions[transactionCount] = description;
             amounts[transactionCount] = amount;
