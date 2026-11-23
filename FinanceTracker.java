@@ -8,6 +8,7 @@ public class FinanceTracker
     static String[] descriptions = new String[100];
     static double[] amounts = new double[100];
     static String[] types = new String[100];
+    static String[] categories = new String[100];
 
     // Keeps track of how many transactions have been added
     static int transactionCount = 0;
@@ -83,6 +84,7 @@ public class FinanceTracker
             descriptions[transactionCount] = description;
             amounts[transactionCount] = amount;
             types[transactionCount] = "Income";
+            categories[transactionCount] = "Income";
 
             transactionCount++;
 
@@ -103,9 +105,13 @@ public class FinanceTracker
 
             double amount = readPositiveAmount("Enter expense amount: £");
 
+            // Ask the user to select a category
+            String category = chooseCategory();
+
             descriptions[transactionCount] = description;
             amounts[transactionCount] = amount;
             types[transactionCount] = "Expense";
+            categories[transactionCount] = category;
 
             transactionCount++;
 
@@ -133,28 +139,63 @@ public class FinanceTracker
                     (i + 1) + ". " +
                     types[i] + " - " +
                     descriptions[i] + ": £" +
-                    amounts[i]
+                    amounts[i] + " (" +
+                    categories[i] + ")"
                 );
             }
         }
     }
 
-    // Calculates total income and expenses
-    public static void viewSummary() 
+   
+    // Calculates income, expenses and spending by category
+    public static void viewSummary()
     {
-
         double totalIncome = 0;
         double totalExpenses = 0;
 
-        for (int i = 0; i < transactionCount; i++) {
+        double foodTotal = 0;
+        double billsTotal = 0;
+        double transportTotal = 0;
+        double shoppingTotal = 0;
+        double charityTotal = 0;
+        double otherTotal = 0;
 
-            if (types[i].equals("Income")) 
+        // Loop through every transaction
+        for (int i = 0; i < transactionCount; i++)
+        {
+            if (types[i].equals("Income"))
             {
                 totalIncome = totalIncome + amounts[i];
-
-            } else if (types[i].equals("Expense")) 
+            }
+            else if (types[i].equals("Expense"))
             {
                 totalExpenses = totalExpenses + amounts[i];
+
+                // Check the expense category
+                if (categories[i].equals("Food"))
+                {
+                    foodTotal = foodTotal + amounts[i];
+                }
+                else if (categories[i].equals("Bills"))
+                {
+                    billsTotal = billsTotal + amounts[i];
+                }
+                else if (categories[i].equals("Transport"))
+                {
+                    transportTotal = transportTotal + amounts[i];
+                }
+                else if (categories[i].equals("Shopping"))
+                {
+                    shoppingTotal = shoppingTotal + amounts[i];
+                }
+                else if (categories[i].equals("Charity"))
+                {
+                    charityTotal = charityTotal + amounts[i];
+                }
+                else
+                {
+                    otherTotal = otherTotal + amounts[i];
+                }
             }
         }
 
@@ -164,7 +205,16 @@ public class FinanceTracker
         System.out.println("Total Income: £" + totalIncome);
         System.out.println("Total Expenses: £" + totalExpenses);
         System.out.println("Remaining Balance: £" + balance);
+
+        System.out.println("\n----- EXPENSE BREAKDOWN -----");
+        System.out.println("Food: £" + foodTotal);
+        System.out.println("Bills: £" + billsTotal);
+        System.out.println("Transport: £" + transportTotal);
+        System.out.println("Shopping: £" + shoppingTotal);
+        System.out.println("Charity: £" + charityTotal);
+        System.out.println("Other: £" + otherTotal);
     }
+
 
 // Keeps asking until the user enters a whole number, then returns it.
 // hasNextInt() checks the input BEFORE reading it, so bad input never
@@ -206,6 +256,58 @@ public static double readPositiveAmount(String prompt) {
 
     return amount;
 }
+
+    // Allows the user to choose an expense category
+    public static String chooseCategory()
+    {
+        String category = "";
+
+        while (category.equals(""))
+        {
+            System.out.println("\n===== EXPENSE CATEGORIES =====");
+            System.out.println("1. Food");
+            System.out.println("2. Bills");
+            System.out.println("3. Transport");
+            System.out.println("4. Shopping");
+            System.out.println("5. Charity");
+            System.out.println("6. Other");
+
+            int choice = readInt("Enter category: ");
+
+            switch (choice)
+            {
+                case 1:
+                    category = "Food";
+                    break;
+
+                case 2:
+                    category = "Bills";
+                    break;
+
+                case 3:
+                    category = "Transport";
+                    break;
+
+                case 4:
+                    category = "Shopping";
+                    break;
+
+                case 5:
+                    category = "Charity";
+                    break;
+
+                case 6:
+                    category = "Other";
+                    break;
+
+                default:
+                    System.out.println("Invalid category. Try again.");
+            }
+        }
+
+        return category;
+    }
+
 
 
 }
