@@ -13,6 +13,8 @@ public class FinanceTracker
     // Keeps track of how many transactions have been added
     static int transactionCount = 0;
 
+    // Stores the user's spending budget
+    static double spendingBudget = 0;
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) 
@@ -23,7 +25,8 @@ public class FinanceTracker
         System.out.println("Welcome to Imad Finance Tracker!");
 
         // Keep showing the menu until the user exits
-        while (choice != 5) {
+        while (choice != 6) 
+        {
 
             displayMenu();
 
@@ -48,8 +51,12 @@ public class FinanceTracker
                     break;
 
                 case 5:
-                    System.out.println("Thank you for using Imad Finance!");
+                    setBudget();
                     break;
+
+case 6:
+    System.out.println("Thank you for using Imad Finance!");
+    break;
 
                 default:
                     System.out.println("Invalid choice. Please try again.");
@@ -68,7 +75,8 @@ public class FinanceTracker
         System.out.println("2. Add Expense");
         System.out.println("3. View Transactions");
         System.out.println("4. View Financial Summary");
-        System.out.println("5. Exit");
+        System.out.println("5. Set spending budget");
+        System.out.println("6. Exit");
     }
 
     // Allows the user to add income
@@ -213,6 +221,34 @@ public class FinanceTracker
         System.out.println("Shopping: £" + shoppingTotal);
         System.out.println("Charity: £" + charityTotal);
         System.out.println("Other: £" + otherTotal);
+
+
+        // Display the user's budget information
+        System.out.println("\n----- SPENDING BUDGET -----");
+
+        if (spendingBudget == 0)
+        {
+            System.out.println("No spending budget has been set.");
+        }
+        else
+        {
+            double remainingBudget = spendingBudget - totalExpenses;
+
+            System.out.println("Budget: £" + spendingBudget);
+            System.out.println("Total Spent: £" + totalExpenses);
+
+            if (remainingBudget >= 0)
+            {
+                System.out.println("Remaining Budget: £" + remainingBudget);
+                System.out.println("You are within your budget!");
+            }
+            else
+            {
+                System.out.println("Warning! You have exceeded your budget by £"
+                    + (totalExpenses - spendingBudget));
+            }
+        }
+
     }
 
 
@@ -308,6 +344,17 @@ public static double readPositiveAmount(String prompt) {
         return category;
     }
 
+
+    // Allows the user to set or change their spending budget
+    public static void setBudget()
+    {
+        System.out.println("\n===== SET SPENDING BUDGET =====");
+
+        spendingBudget = readPositiveAmount("Enter your budget: £");
+
+        System.out.println("Budget set successfully!");
+        System.out.println("Your budget is £" + spendingBudget);
+    }
 
 
 }
