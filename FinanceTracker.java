@@ -25,7 +25,7 @@ public class FinanceTracker
         System.out.println("Welcome to Imad Finance Tracker!");
 
         // Keep showing the menu until the user exits
-        while (choice != 6) 
+        while (choice != 7) 
         {
 
             displayMenu();
@@ -54,9 +54,13 @@ public class FinanceTracker
                     setBudget();
                     break;
 
-case 6:
-    System.out.println("Thank you for using Imad Finance!");
-    break;
+                case 6:
+                    calculateZakat();
+                    break;
+
+                case 7:
+                    System.out.println("Thank you for using Imad Finance!");
+                    break;
 
                 default:
                     System.out.println("Invalid choice. Please try again.");
@@ -76,7 +80,8 @@ case 6:
         System.out.println("3. View Transactions");
         System.out.println("4. View Financial Summary");
         System.out.println("5. Set spending budget");
-        System.out.println("6. Exit");
+        System.out.println("6. Calculate Zakat");
+        System.out.println("7. Exit");
     }
 
     // Allows the user to add income
@@ -84,8 +89,7 @@ case 6:
 
         if (transactionCount < 100) {
 
-            System.out.print("Enter income description: ");
-            String description = scanner.nextLine();
+            String description = readDescription("Enter income description: ");
 
             double amount = readPositiveAmount("Enter income amount: £");
 
@@ -108,8 +112,7 @@ case 6:
 
         if (transactionCount < 100) {
 
-            System.out.print("Enter expense description: ");
-            String description = scanner.nextLine();
+            String description = readDescription("Enter expense description: ");
 
             double amount = readPositiveAmount("Enter expense amount: £");
 
@@ -293,6 +296,58 @@ public static double readPositiveAmount(String prompt) {
     return amount;
 }
 
+
+    // Reads an amount that can be zero or greater
+    public static double readNonNegativeAmount(String prompt)
+    {
+        double amount = -1;
+
+        while (amount < 0)
+        {
+            System.out.print(prompt);
+
+            if (scanner.hasNextDouble())
+            {
+                amount = scanner.nextDouble();
+                scanner.nextLine();
+
+                if (!Double.isFinite(amount) || amount < 0)
+                {
+                    System.out.println("Please enter zero or a positive amount.");
+                    amount = -1;
+                }
+            }
+            else
+            {
+                scanner.nextLine();
+                System.out.println("Invalid input. Please enter a number.");
+            }
+        }
+
+        return amount;
+    }
+
+
+    // Keeps asking until the user enters a description
+    public static String readDescription(String prompt)
+    {
+        String description = "";
+
+        while (description.equals(""))
+        {
+            System.out.print(prompt);
+            description = scanner.nextLine().trim();
+
+            if (description.equals(""))
+            {
+                System.out.println("Description cannot be empty.");
+            }
+        }
+
+        return description;
+    }
+
+
     // Allows the user to choose an expense category
     public static String chooseCategory()
     {
@@ -354,6 +409,73 @@ public static double readPositiveAmount(String prompt) {
 
         System.out.println("Budget set successfully!");
         System.out.println("Your budget is £" + spendingBudget);
+    }
+
+
+    // Calculates an estimated Zakat payment
+    public static void calculateZakat()
+    {
+        System.out.println("\n===== ZAKAT CALCULATOR =====");
+
+        // Ask the user for their assets
+        double cash = readNonNegativeAmount("Enter cash and savings: £");
+
+        double goldSilver = readNonNegativeAmount("Enter value of gold and silver: £");
+
+        double investments = readNonNegativeAmount("Enter zakatable investments: £");
+
+        // Ask for eligible liabilities
+        double liabilities = readNonNegativeAmount("Enter eligible liabilities: £");
+
+        // Calculate net wealth
+        double totalAssets = cash + goldSilver + investments;
+        double netWealth = totalAssets - liabilities;
+
+        if (netWealth < 0)
+        {
+            netWealth = 0;
+        }
+
+        System.out.println("\nTotal Assets: £" + totalAssets);
+        System.out.println("Net Zakatable Wealth: £" + netWealth);
+
+        // User enters the current Nisab value
+        double nisab = readPositiveAmount("Enter current Nisab threshold: £");
+
+        if (netWealth < nisab)
+        {
+            System.out.println("Your wealth is below the Nisab threshold.");
+            System.out.println("No Zakat is indicated by this calculation.");
+        }
+        else
+        {
+            // Check whether the relevant lunar-year condition is met
+            System.out.println("\nHas the relevant lunar-year requirement been met?");
+            System.out.println("1. Yes");
+            System.out.println("2. No");
+
+            int choice = readInt("Enter your choice: ");
+
+            if (choice == 1)
+            {
+                double zakat = netWealth * 0.025;
+
+                System.out.println("\n===== ZAKAT SUMMARY =====");
+                System.out.println("Net Wealth: £" + netWealth);
+                System.out.println("Nisab: £" + nisab);
+                System.out.println("Estimated Zakat: £" + zakat);
+            }
+            else if (choice == 2)
+            {
+                System.out.println("Zakat is not yet indicated by this simplified calculation.");
+            }
+            else
+            {
+                System.out.println("Invalid choice. Zakat has not been calculated.");
+            }
+        }
+
+        System.out.println("\nThis calculator provides an estimate only.");
     }
 
 
