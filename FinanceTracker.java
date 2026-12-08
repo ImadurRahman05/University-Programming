@@ -25,7 +25,7 @@ public class FinanceTracker
         System.out.println("Welcome to Imad Finance Tracker!");
 
         // Keep showing the menu until the user exits
-        while (choice != 7) 
+        while (choice != 8) 
         {
 
             displayMenu();
@@ -59,6 +59,10 @@ public class FinanceTracker
                     break;
 
                 case 7:
+                    viewSadaqah();
+                    break;
+
+                case 8:
                     System.out.println("Thank you for using Imad Finance!");
                     break;
 
@@ -81,7 +85,8 @@ public class FinanceTracker
         System.out.println("4. View Financial Summary");
         System.out.println("5. Set spending budget");
         System.out.println("6. Calculate Zakat");
-        System.out.println("7. Exit");
+        System.out.println("7. Sadaqah Tracker");
+        System.out.println("8. Exit");
     }
 
     // Allows the user to add income
@@ -222,7 +227,7 @@ public class FinanceTracker
         System.out.println("Bills: £" + billsTotal);
         System.out.println("Transport: £" + transportTotal);
         System.out.println("Shopping: £" + shoppingTotal);
-        System.out.println("Charity: £" + charityTotal);
+        System.out.println("Charity / Donations: £" + charityTotal);
         System.out.println("Other: £" + otherTotal);
 
 
@@ -476,6 +481,45 @@ public static double readPositiveAmount(String prompt) {
         }
 
         System.out.println("\nThis calculator provides an estimate only.");
+    }
+
+
+    // Displays charity donations and calculates the total
+    public static void viewSadaqah()
+    {
+        double totalSadaqah = 0;
+        int donationCount = 0;
+
+        System.out.println("\n===== SADAQAH TRACKER =====");
+        System.out.println("Your recorded charity donations:");
+
+        // Check each transaction to find charity expenses
+        for (int i = 0; i < transactionCount; i++)
+        {
+            if (types[i].equals("Expense") &&
+                categories[i].equals("Charity"))
+            {
+                donationCount++;
+
+                System.out.println(
+                    donationCount + ". " +
+                    descriptions[i] + ": £" +
+                    amounts[i]
+                );
+
+                totalSadaqah = totalSadaqah + amounts[i];
+            }
+        }
+
+        if (donationCount == 0)
+        {
+            System.out.println("No charity donations recorded yet.");
+        }
+        else
+        {
+            System.out.println("\nNumber of donations: " + donationCount);
+            System.out.println("Total Sadaqah: £" + totalSadaqah);
+        }
     }
 
 
