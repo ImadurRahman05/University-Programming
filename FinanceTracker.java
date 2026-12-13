@@ -4,11 +4,8 @@ import java.util.Scanner;
 public class FinanceTracker
 {
 
-    // Arrays to store transaction information
-    static String[] descriptions = new String[100];
-    static double[] amounts = new double[100];
-    static String[] types = new String[100];
-    static String[] categories = new String[100];
+    // Array to store Transaction objects
+    static Transaction[] transactions = new Transaction[100];
 
     // Keeps track of how many transactions have been added
     static int transactionCount = 0;
@@ -98,10 +95,8 @@ public class FinanceTracker
 
             double amount = readPositiveAmount("Enter income amount: £");
 
-            descriptions[transactionCount] = description;
-            amounts[transactionCount] = amount;
-            types[transactionCount] = "Income";
-            categories[transactionCount] = "Income";
+            transactions[transactionCount] =
+            new Transaction(description, amount, "Income", "Income");
 
             transactionCount++;
 
@@ -124,10 +119,8 @@ public class FinanceTracker
             // Ask the user to select a category
             String category = chooseCategory();
 
-            descriptions[transactionCount] = description;
-            amounts[transactionCount] = amount;
-            types[transactionCount] = "Expense";
-            categories[transactionCount] = category;
+            transactions[transactionCount] =
+            new Transaction(description, amount, "Expense", category);
 
             transactionCount++;
 
@@ -151,12 +144,15 @@ public class FinanceTracker
 
             for (int i = 0; i < transactionCount; i++) 
             {
+                Transaction transaction = transactions[i];
+
                 System.out.println(
-                    (i + 1) + ". " +
-                    types[i] + " - " +
-                    descriptions[i] + ": £" +
-                    amounts[i] + " (" +
-                    categories[i] + ")"
+                (i + 1) + ". " +
+                 transaction.getType() + " - " +
+                 transaction.getDescription() + ": £" +
+                 transaction.getAmount() + " (" +
+                 transaction.getCategory() + ")"
+
                 );
             }
         }
@@ -176,41 +172,43 @@ public class FinanceTracker
         double charityTotal = 0;
         double otherTotal = 0;
 
-        // Loop through every transaction
+        // Loop through all the transactions the user made
         for (int i = 0; i < transactionCount; i++)
         {
-            if (types[i].equals("Income"))
+            Transaction transaction = transactions[i];
+
+            if (transaction.getType().equals("Income"))
             {
-                totalIncome = totalIncome + amounts[i];
+                totalIncome = totalIncome + transaction.getAmount();
             }
-            else if (types[i].equals("Expense"))
+            else if (transaction.getType().equals("Expense"))
             {
-                totalExpenses = totalExpenses + amounts[i];
+                totalExpenses = totalExpenses + transaction.getAmount();
 
                 // Check the expense category
-                if (categories[i].equals("Food"))
+                if (transaction.getCategory().equals("Food"))
                 {
-                    foodTotal = foodTotal + amounts[i];
+                    foodTotal = foodTotal + transaction.getAmount();
                 }
-                else if (categories[i].equals("Bills"))
+                else if (transaction.getCategory().equals("Bills"))
                 {
-                    billsTotal = billsTotal + amounts[i];
+                    billsTotal = billsTotal + transaction.getAmount();
                 }
-                else if (categories[i].equals("Transport"))
+                else if (transaction.getCategory().equals("Transport"))
                 {
-                    transportTotal = transportTotal + amounts[i];
+                    transportTotal = transportTotal + transaction.getAmount();
                 }
-                else if (categories[i].equals("Shopping"))
+                else if (transaction.getCategory().equals("Shopping"))
                 {
-                    shoppingTotal = shoppingTotal + amounts[i];
+                    shoppingTotal = shoppingTotal + transaction.getAmount();
                 }
-                else if (categories[i].equals("Charity"))
+                else if (transaction.getCategory().equals("Charity"))
                 {
-                    charityTotal = charityTotal + amounts[i];
+                    charityTotal = charityTotal + transaction.getAmount();
                 }
                 else
                 {
-                    otherTotal = otherTotal + amounts[i];
+                    otherTotal = otherTotal + transaction.getAmount();
                 }
             }
         }
@@ -496,21 +494,23 @@ public static double readPositiveAmount(String prompt) {
         // Check each transaction to find charity expenses
         for (int i = 0; i < transactionCount; i++)
         {
-            if (types[i].equals("Expense") &&
-                categories[i].equals("Charity"))
+            Transaction transaction = transactions[i];
+
+            if (transaction.getType().equals("Expense") &&
+                transaction.getCategory().equals("Charity"))
             {
                 donationCount++;
 
                 System.out.println(
                     donationCount + ". " +
-                    descriptions[i] + ": £" +
-                    amounts[i]
+                    transaction.getDescription() + ": £" +
+                    transaction.getAmount()
                 );
 
-                totalSadaqah = totalSadaqah + amounts[i];
+                totalSadaqah = totalSadaqah + transaction.getAmount();
             }
         }
-
+        
         if (donationCount == 0)
         {
             System.out.println("No charity donations recorded yet.");

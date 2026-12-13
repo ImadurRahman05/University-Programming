@@ -1,0 +1,9 @@
+# Java compiled files
+*.class
+
+# Java build directories
+bin/
+out/
+
+# macOS files
+.DS_Store
